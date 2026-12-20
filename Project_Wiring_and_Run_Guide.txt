@@ -1,0 +1,42 @@
+ARDUINO BASED ULTRASONIC OBJECT DETECTION SYSTEM
+Project files and quick guide
+
+FILES
+1. Arduino_Ultrasonic_Object_Detection_Project_Report.pdf
+   Project report, including abstract, objectives, components, wiring,
+   working principle, algorithm, flowchart, testing, applications,
+   limitations, conclusion, and references.
+
+2. Arduino_Ultrasonic_Object_Detection_System.ino
+   Arduino sketch for Arduino Uno + HC-SR04 + buzzer.
+
+CONNECTIONS
+HC-SR04 VCC  -> Arduino 5V
+HC-SR04 GND  -> Arduino GND
+HC-SR04 TRIG -> Arduino digital pin 9
+HC-SR04 ECHO -> Arduino digital pin 10
+Buzzer (+)   -> Arduino digital pin 4
+Buzzer (-)   -> Arduino GND
+
+OPERATION
+The system measures the distance using ultrasonic pulses. If a valid
+reading is 20 cm or less, the buzzer turns on. At a distance greater
+than 20 cm, it turns off. Readings are also printed to the Serial Monitor
+at 9600 baud.
+
+UPLOAD STEPS
+1. Open the .ino file in the Arduino IDE.
+2. Connect the Arduino Uno to the computer using USB.
+3. Select Tools > Board > Arduino Uno.
+4. Select the correct port under Tools > Port.
+5. Click Upload.
+6. Open Tools > Serial Monitor and select 9600 baud.
+7. Move an object slowly toward and away from the sensor to test it.
+
+NOTES
+- This build uses only an Arduino Uno, HC-SR04 ultrasonic sensor, and buzzer.
+- No LED, LCD, or servo motor is included.
+- The sketch uses a 30 ms echo timeout; a missing echo is treated as an
+  invalid reading and the buzzer is kept off.
+- If your buzzer module is active-low or needs a driver transistor, adapt
+  the buzzer output circuit to its datasheet and your lab setup.
